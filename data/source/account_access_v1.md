@@ -6,10 +6,12 @@ Effective date: 2025-01-01
 
 ## Account suspension
 
-Local account access is suspended after 5 consecutive attempts.
+NimbusDesk protects accounts against repeated unsuccessful sign-in attempts.
 
-Local accounts - Automatic unlock delay: 30 minutes.
+A local account is suspended after 5 consecutive failed attempts to sign in.
+
+Access to a suspended account is restored automatically after 30 minutes.
 
 ## User roles
 
-Viewer - Viewer permission: Read published articles.
+Users with the Viewer role can do the following: read published articles.

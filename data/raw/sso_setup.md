@@ -6,16 +6,16 @@ Effective date: 2026-03-01
 
 ## Prerequisites
 
-The required role is Administrator.
+Setting up single sign-on (SSO) requires the Administrator role.
 
-Use SAML 2.0 for federation.
+NimbusDesk SSO uses the SAML 2.0 federation protocol.
 
 ## Connect the identity provider
 
-1. Import the identity provider metadata in XML format.
-
-2. Map NameID to the Work email address field.
+1. Open the single sign-on configuration.
+2. Import the identity provider metadata file in XML format.
+3. Map the NameID attribute to the work email address.
 
 ## Verify the connection
 
-3. Before enforcing SSO, complete this check - Run Test sign-in successfully.
+Before enforcing SSO for all users, run Test sign-in successfully.

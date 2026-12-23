@@ -6,19 +6,19 @@ Effective date: 2026-03-01
 
 ## API quotas
 
-Production - API request limit: 600 requests per minute per workspace.
+The API request limit for production workspaces is 600 requests per minute per workspace.
+
+Production requests above this limit receive an HTTP 429 response.
 
 ## File uploads
 
-Each production upload can be up to 50 MB.
+The maximum file size for a single production upload is 50 MB.
 
 ## Storage by plan
 
-| Plan | Storage |
+Workspace storage depends on the selected plan.
+
+| Plan | Workspace storage |
 |---|---|
 | Starter plan | 10 GB |
 | Pro plan | 100 GB |
-
-## API quotas
-
-Production - Rate limit response: HTTP 429.

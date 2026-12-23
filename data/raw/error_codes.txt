@@ -6,14 +6,14 @@ Effective date: 2026-03-01
 
 ND-403
 
-ND-403 - Error meaning: Insufficient permissions.
+Error ND-403 means: insufficient permissions.
 
-ND-403 - Recommended action: Ask an administrator to review your role.
+Recommended action for ND-403: ask an administrator to review your role.
 
 ND-413
 
-ND-413 - Error meaning: Upload exceeds the file size limit.
+Error ND-413 means: upload exceeds the file size limit.
 
 ND-429
 
-ND-429 - Error meaning: API request quota exceeded.
+Error ND-429 means: API request quota exceeded.

@@ -8,14 +8,14 @@ Effective date: 2026-03-01
 
 ### Sessions
 
-Web console - Default idle timeout: 30 minutes.
+The default idle timeout for the NimbusDesk web console is 30 minutes.
 
-Administrator - Timeout settings path: Admin > Security > Sessions.
+Administrators can change the session timeout under Admin > Security > Sessions.
 
 ## Regional settings
 
-New workspaces - Default workspace time zone: UTC.
+New workspaces use UTC as their default time zone.
 
 ## Notifications
 
-Subscribed users - Weekly digest schedule: Monday at 09:00 workspace time.
+Subscribed users receive the weekly digest every Monday at 09:00 workspace time.

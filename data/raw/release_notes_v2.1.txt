@@ -6,12 +6,12 @@ Effective date: 2026-06-01
 
 File uploads
 
-The new production upload ceiling is 100 MB per file.
+The maximum file size for a single production upload has increased to 100 MB.
 
 Exports
 
-Audit logs - New export format: CSV.
+Audit logs can now be exported in CSV format.
 
 Bug fixes
 
-Annual subscriptions - Resolved billing issue: Duplicate invoice emails on renewal.
+Fixed for annual subscriptions: duplicate invoice emails on renewal.
