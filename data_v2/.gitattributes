@@ -1,0 +1,2 @@
+# Keep PDFs byte for byte; Git otherwise changes their line endings on Windows.
+*.pdf binary
