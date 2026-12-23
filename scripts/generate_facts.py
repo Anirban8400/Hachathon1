@@ -28,7 +28,7 @@ records = [
 
     # Document 1 - Account Access V1
     (1, "Account suspension", "Failed login threshold",
-     "5 consecutive attempts", "Local accounts", "C1"),
+     "5 consecutive failed attempts", "Local accounts", "C1"),
 
     (1, "Account suspension", "Automatic unlock delay",
      "30 minutes", "Local accounts", ""),
@@ -38,7 +38,7 @@ records = [
 
     # Document 2 - Account Access V2
     (2, "Sign-in security > Account lockout", "Failed login threshold",
-     "3 consecutive attempts", "Local accounts", "C1"),
+     "3 consecutive failed attempts", "Local accounts", "C1"),
 
     (2, "Sign-in security > Account lockout", "Automatic unlock delay",
      "30 minutes", "Local accounts", ""),
@@ -232,7 +232,7 @@ for pair in pairs:
 with open(metadata_dir / "facts.csv", "w",
           newline="", encoding="utf-8-sig") as file:
 
-    writer = csv.writer(file)
+    writer = csv.writer(file, lineterminator="\n")
 
     writer.writerow([
         "fact_id",
@@ -253,7 +253,7 @@ with open(metadata_dir / "facts.csv", "w",
 with open(metadata_dir / "documents.csv", "w",
           newline="", encoding="utf-8-sig") as file:
 
-    writer = csv.writer(file)
+    writer = csv.writer(file, lineterminator="\n")
 
     writer.writerow([
         "document",

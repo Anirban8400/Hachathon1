@@ -1,8 +1,8 @@
 ﻿fact_id,topic,fact,value,document,section,version,date,scope,pair_id
-F001,Account Access Guide,Failed login threshold,5 consecutive attempts,account_access_v1.pdf,Account suspension,v1.0,2025-01-01,Local accounts,C1
+F001,Account Access Guide,Failed login threshold,5 consecutive failed attempts,account_access_v1.pdf,Account suspension,v1.0,2025-01-01,Local accounts,C1
 F002,Account Access Guide,Automatic unlock delay,30 minutes,account_access_v1.pdf,Account suspension,v1.0,2025-01-01,Local accounts,
 F003,Account Access Guide,Viewer permission,Read published articles,account_access_v1.pdf,User roles,v1.0,2025-01-01,Viewer,
-F004,Account Access Guide,Failed login threshold,3 consecutive attempts,account_access_v2.pdf,Sign-in security > Account lockout,v2.0,2026-03-01,Local accounts,C1
+F004,Account Access Guide,Failed login threshold,3 consecutive failed attempts,account_access_v2.pdf,Sign-in security > Account lockout,v2.0,2026-03-01,Local accounts,C1
 F005,Account Access Guide,Automatic unlock delay,30 minutes,account_access_v2.pdf,Sign-in security > Account lockout,v2.0,2026-03-01,Local accounts,
 F006,Account Access Guide,Manual unlock path,Admin > Users > Unlock,account_access_v2.pdf,Sign-in security > Account lockout,v2.0,2026-03-01,Administrator,
 F007,Account Access Guide,Article publishing permission,Editor or administrator,account_access_v2.pdf,User roles,v2.0,2026-03-01,Workspace,

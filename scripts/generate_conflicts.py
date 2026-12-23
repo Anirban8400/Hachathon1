@@ -191,7 +191,8 @@ output_path = metadata_dir / "conflicts.csv"
 conflict_df.to_csv(
     output_path,
     index=False,
-    encoding="utf-8-sig"
+    encoding="utf-8-sig",
+    lineterminator="\n"
 )
 
 # Print results

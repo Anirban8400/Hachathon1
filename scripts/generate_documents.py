@@ -24,24 +24,26 @@ def f(number):
 
 content = {}
 
+# Rules for the text below:
+# - one complete sentence per fact, naming its scope (production, staging, plan, role),
+#   so a retrieved sentence can be understood and cited on its own
+# - headings must match the "section" column of facts.csv ("A > B" is "## A" then "### B"),
+#   so citations point at the right place. build_docs.py checks this.
+# - no tables in the PDFs: extracted PDF text loses the row boundaries
+
 # DOCUMENT 1
 content["account_access_v1.pdf"] = f"""
 ## Account suspension
 
-NimbusDesk protects employee accounts against repeated
-unsuccessful authentication attempts.
+NimbusDesk protects accounts against repeated unsuccessful sign-in attempts.
 
-An account is temporarily suspended after {f(1)}.
+A local account is suspended after {f(1)} to sign in.
 
-Access is automatically restored after {f(2)}.
+Access to a suspended account is restored automatically after {f(2)}.
 
 ## User roles
 
-The following permission applies to viewers.
-
-| Role | Permission |
-|---|---|
-| Viewer | {f(3)} |
+Users with the Viewer role can do the following: {f(3).lower()}.
 """
 
 # DOCUMENT 2
@@ -50,50 +52,36 @@ content["account_access_v2.pdf"] = f"""
 
 ### Account lockout
 
-NimbusDesk temporarily locks a local account after
-{f(4)} during authentication.
+NimbusDesk locks a local account after {f(4)} to sign in.
 
-The account automatically unlocks after {f(5)}.
+A locked account unlocks automatically after {f(5)}.
 
-### Manual account recovery
-
-An administrator can restore access using this procedure.
-
-1. Open the administration console.
-2. Navigate to {f(6)}.
-3. Unlock the affected account.
+An administrator can unlock an account earlier from {f(6)}.
 
 ## User roles
 
-| Activity | Required permission |
-|---|---|
-| Publish articles | {f(7)} |
-| Assign user roles | {f(8)} |
+Role required to publish articles: {f(7).lower()}.
+
+Role required to assign user roles: {f(8).lower()}.
 """
 
 # DOCUMENT 3
 content["password_mfa_faq.html"] = f"""
 ## Password expiry
 
-### When should employees change their passwords?
+Passwords of non-admin local users expire after {f(9)}.
 
-Regular local user passwords expire after {f(9)}.
-
-Local administrator passwords expire after {f(10)}.
+Passwords of local administrators expire after {f(10)}.
 
 ## Forgotten passwords
 
-### How long is a password reset link valid?
-
-A password recovery link remains valid for {f(11)}.
+A password reset link for a local account is valid for {f(11)}.
 
 ## Recovery codes
 
-### How many backup codes are provided?
+Users receive {f(12)} for account recovery when they enroll in multi-factor authentication (MFA).
 
-During MFA enrollment, users receive {f(12)}.
-
-Each recovery code permits {f(13)}.
+Each MFA recovery code is valid for {f(13)}.
 """
 
 # DOCUMENT 4
@@ -102,11 +90,9 @@ content["configuration_manual.pdf"] = f"""
 
 ### Sessions
 
-The default idle session timeout for the NimbusDesk
-web console is {f(14)}.
+The default idle timeout for the NimbusDesk web console is {f(14)}.
 
-Administrators can locate session configuration under
-{f(15)}.
+Administrators can change the session timeout under {f(15)}.
 
 ## Regional settings
 
@@ -114,72 +100,58 @@ New workspaces use {f(16)} as their default time zone.
 
 ## Notifications
 
-Subscribed users receive their weekly digest on
-{f(17)}.
+Subscribed users receive the weekly digest every {f(17)}.
 """
 
 # DOCUMENT 5
 content["sso_setup.md"] = f"""
 ## Prerequisites
 
-Configuring enterprise single sign-on requires
-the {f(18)} role.
+Setting up single sign-on (SSO) requires the {f(18)} role.
 
-NimbusDesk supports the {f(19)} federation protocol.
+NimbusDesk SSO uses the {f(19)} federation protocol.
 
 ## Connect the identity provider
 
 1. Open the single sign-on configuration.
-2. Import the identity provider metadata in {f(20)} format.
-3. Map the NameID attribute to the {f(21)}.
+2. Import the identity provider metadata file in {f(20)} format.
+3. Map the NameID attribute to the {f(21).lower()}.
 
 ## Verify the connection
 
-Before enforcing single sign-on, complete this step.
-
-{f(22)}.
+Before enforcing SSO for all users, {f(22)[0].lower() + f(22)[1:]}.
 """
 
 # DOCUMENT 6
 content["billing_policy_2026.pdf"] = f"""
 ## Refunds
 
-Customers with annual subscriptions may submit a
-refund request within {f(23)}.
+Customers with annual subscriptions may request a refund within {f(23)}.
 
-Approved refunds are returned to the
-{f(26).lower()}.
+Approved refunds are returned to the {f(26).lower()}.
 
 ## Invoices
 
-### Downloading an invoice
+Billing administrators can download an invoice from {f(24)}.
 
-Billing administrators can download an invoice
-through {f(24)}.
-
-### Payment terms
-
-Invoiced accounts must complete payment within
-{f(25)}.
+Invoiced accounts must pay each invoice within {f(25)}.
 """
 
 # DOCUMENT 7
 content["billing_faq.html"] = f"""
 ## Can I get a refund?
 
-Customers purchasing annual subscriptions may request
-a refund within {f(27)}.
+Customers with annual subscriptions can request a refund within {f(27)}.
 
 ## Where are receipts sent?
 
-Card payment receipts are delivered to the
-{f(28).lower()}.
+Receipts for card payments are sent to the {f(28).lower()}.
 
 ## When is my card charged?
 
-The renewal frequency depends on your subscription.
+The renewal interval depends on your subscription.
 
-| Subscription | Renewal |
+| Subscription | Card charged |
 |---|---|
 | Monthly subscription | {f(29)} |
 | Annual subscription | {f(30)} |
@@ -189,113 +161,92 @@ The renewal frequency depends on your subscription.
 content["usage_limits.md"] = f"""
 ## API quotas
 
-Production workspaces support {f(31)}.
+The API request limit for production workspaces is {f(31)}.
 
-Requests exceeding this quota receive an {f(35)}
-response.
+Production requests above this limit receive an {f(35)} response.
 
 ## File uploads
 
-The maximum permitted size for an individual
-production file upload is {f(32)}.
+The maximum file size for a single production upload is {f(32)}.
 
 ## Storage by plan
 
-Storage capacity depends on the selected plan.
+Workspace storage depends on the selected plan.
 
 | Plan | Workspace storage |
 |---|---|
-| Starter | {f(33)} |
-| Pro | {f(34)} |
+| Starter plan | {f(33)} |
+| Pro plan | {f(34)} |
 """
 
 # DOCUMENT 9
 content["staging_guide.md"] = f"""
 ## API testing
 
-The NimbusDesk staging environment permits
-{f(36)}.
-
-This quota applies specifically to staging workspaces.
+The API request limit for staging workspaces is {f(36)}.
 
 ## Test data
 
-Staging workspaces reset every {f(37)}.
+Staging workspaces are reset every {f(37)}.
 
-The permitted test data policy is
-{f(38).lower()}.
+Test data rule for staging: {f(38).lower()}.
 
 ## Email testing
 
-Outbound messages generated in staging are
-redirected to a {f(39).lower()}.
+Outbound email sent from staging is redirected to a {f(39).lower()}.
 """
 
 # DOCUMENT 10
 content["release_notes_v2.1.txt"] = f"""
 ## File uploads
 
-The maximum individual file upload size for
-production workspaces has increased to {f(40)}.
+The maximum file size for a single production upload has increased to {f(40)}.
 
 ## Exports
 
-Audit logs now support export in {f(41)} format.
+Audit logs can now be exported in {f(41)} format.
 
 ## Bug fixes
 
-The following issue affecting annual subscriptions
-has been resolved.
-
-- {f(42)}
+Fixed for annual subscriptions: {f(42).lower()}.
 """
 
 # DOCUMENT 11
 content["troubleshooting.html"] = f"""
 ## Unexpected sign-outs
 
-If the NimbusDesk web console signs you out
-automatically, check the session inactivity period.
+The web console signs users out when a session is inactive.
 
-The default idle timeout is {f(43)}.
+The default idle timeout for the NimbusDesk web console is {f(43)}.
 
 ## Missing reset email
 
-If a password recovery message has not arrived,
-follow this initial troubleshooting step.
-
-- {f(44)}.
+If a password reset email for a local account does not arrive, first {f(44)[0].lower() + f(44)[1:]}.
 
 ## Sign-in loop
 
-For repeated redirects during SSO authentication,
-perform the following check.
-
-- {f(45)}.
+If SSO users are redirected in a sign-in loop, first {f(45)[0].lower() + f(45)[1:]}.
 
 ## Throttled requests
 
-If production API requests become throttled,
-follow this retry guidance.
-
-- {f(46)}.
+If production API requests are throttled, {f(46)[0].lower() + f(46)[1:]} before retrying.
 """
 
 # DOCUMENT 12
 content["error_codes.txt"] = f"""
 ## ND-403
 
-Meaning: {f(47)}.
+Error ND-403 means: {f(47).lower()}.
 
-Recommended action: {f(48)}.
+Recommended action for ND-403: {f(48)[0].lower() + f(48)[1:]}.
 
 ## ND-413
 
-Meaning: {f(49)}.
+Error ND-413 means: {f(49)[0].lower() + f(49)[1:]}.
 
 ## ND-429
 
-Meaning: {f(50)}.
+Error ND-429 means: {f(50)}.
 """
 
 # Validate document inventory
@@ -311,7 +262,7 @@ for _, row in documents.iterrows():
     version = row["version"]
     date = row["date"]
 
-    header = f"# NimbusDesk — {title}\n\n"
+    header = f"# NimbusDesk - {title}\n\n"
 
     if version:
         header += f"Version: {version}\n\n"
@@ -325,7 +276,7 @@ for _, row in documents.iterrows():
 
     output = source / Path(filename).with_suffix(".md")
 
-    output.write_text(final_text, encoding="utf-8")
+    output.write_text(final_text, encoding="utf-8", newline="\n")
 
     print(f"Created: {output.name}")
 

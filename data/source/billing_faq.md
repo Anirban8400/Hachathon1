@@ -4,14 +4,17 @@ Effective date: 2025-06-01
 
 ## Can I get a refund?
 
-For annual plans, submit your refund request within 30 calendar days from purchase.
+Customers with annual subscriptions can request a refund within 30 calendar days from purchase.
 
 ## Where are receipts sent?
 
-Card payments - Receipt recipient: Registered billing email.
+Receipts for card payments are sent to the registered billing email.
 
 ## When is my card charged?
 
-Monthly subscriptions - Renewal interval: Monthly.
+The renewal interval depends on your subscription.
 
-Annual subscriptions - Renewal interval: Yearly.
+| Subscription | Card charged |
+|---|---|
+| Monthly subscription | Monthly |
+| Annual subscription | Yearly |

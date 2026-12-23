@@ -8,14 +8,14 @@ Effective date: 2026-03-01
 
 ### Account lockout
 
-A local account locks after 3 consecutive attempts.
+NimbusDesk locks a local account after 3 consecutive failed attempts to sign in.
 
-Access returns automatically after 30 minutes.
+A locked account unlocks automatically after 30 minutes.
 
-Administrators can restore access from Admin > Users > Unlock.
+An administrator can unlock an account earlier from Admin > Users > Unlock.
 
 ## User roles
 
-Workspace - Article publishing permission: Editor or administrator.
+Role required to publish articles: editor or administrator.
 
-Workspace - Role assignment permission: Administrator only.
+Role required to assign user roles: administrator only.
