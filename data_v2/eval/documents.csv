@@ -1,0 +1,18 @@
+﻿file,title,version,date,environment
+account_access_guide_v1.pdf,NimbusDesk Account Access Guide,1.0,2025-01-15,unknown
+account_access_guide_v2.pdf,NimbusDesk Account Access Guide,2.0,2026-03-01,unknown
+configuration_manual_v2.pdf,NimbusDesk Configuration Manual,2.0,2026-03-01,unknown
+billing_policy_2026.pdf,NimbusDesk Billing Policy,unknown,2026-01-01,unknown
+security_data_policy_2026.pdf,NimbusDesk Security and Data Policy,unknown,2026-05-01,unknown
+user_guide_v2.pdf,NimbusDesk User Guide,2.0,2026-03-01,unknown
+billing_faq.html,Billing FAQ,unknown,2025-06-10,unknown
+password_mfa_faq.html,Password and MFA FAQ,unknown,unknown,unknown
+troubleshooting_guide.html,Troubleshooting Guide,2.0,2026-03-15,unknown
+support_article_calendar_sync.html,Support article: Calendar sync shows old or missing events,2.1,2026-07-02,unknown
+usage_limits.md,Usage Limits,2.0,2026-03-01,production
+staging_guide.md,Staging Environment Guide,2.0,2026-03-01,staging
+sso_setup.md,Single Sign-On Setup Guide,2.0,2026-03-01,unknown
+api_developer_guide.md,API Developer Guide,2.1,2026-06-20,unknown
+release_notes_v2.0.txt,NIMBUSDESK RELEASE NOTES,2.0,2026-03-01,production
+release_notes_v2.1.txt,NIMBUSDESK RELEASE NOTES,2.1,2026-06-20,production
+error_codes.txt,NIMBUSDESK ERROR CODE REFERENCE,2.0,2026-03-01,unknown

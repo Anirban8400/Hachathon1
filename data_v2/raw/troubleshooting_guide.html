@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Troubleshooting Guide | NimbusDesk Help</title>
+<style>body{font:16px/1.6 sans-serif;margin:0}nav,footer,aside{background:#eee;padding:12px 24px}main{max-width:720px;margin:24px auto;padding:0 16px}</style>
+<script>window.helpCentre = {page: "troubleshooting_guide"};</script></head>
+<body>
+<div class="cookie-banner">We use cookies to improve the help centre. <button>Accept</button> <button>Decline</button></div>
+<nav><a href="#">Home</a> <a href="#">Guides</a> <a href="#">Billing</a> <a href="#">Contact</a></nav>
+<main>
+<h1>Troubleshooting Guide</h1>
+<p>Version: 2.0 | Last updated: 2026-03-15</p>
+<p>Find the symptom that matches your problem and follow the steps in order. If a page shows a code that starts with ND, look it up in the Error Code Reference as well.</p>
+<h2 id="sign-in-problems">Sign-in problems</h2>
+<h3 id="i-keep-getting-signed-out">I keep getting signed out</h3>
+<p>Sessions end after 60 minutes of inactivity by default. If you are signed out sooner, check that your browser accepts cookies from NimbusDesk and that no extension clears them. A change of network, for example from office to home, does not end a session.</p>
+<h3 id="my-account-is-locked">My account is locked</h3>
+<p>Wait for the lock to end or ask an administrator to unlock the account. Before you try again, check that Caps Lock is off and that a password manager is not filling in an old password. A phone with an old saved password can lock the account again within minutes.</p>
+<h3 id="the-sso-page-shows-an-error">The SSO page shows an error</h3>
+<ol>
+<li>Ask an administrator to run <strong>Test connection</strong> in Settings &gt; Security &gt; Single sign-on.</li>
+<li>Check that the SAML certificate has not expired.</li>
+<li>Check that your work email address is the same in both systems.</li>
+<li>Compare the clock of the identity provider with the correct time. A difference of more than 5 minutes causes the sign-in to fail.</li>
+</ol>
+<h3 id="i-can-sign-in-but-see-an-empty-workspace">I can sign in but see an empty workspace</h3>
+<p>You are probably in the wrong workspace. Select the workspace name in the top left corner and choose another one. If only one workspace is listed, ask an administrator whether your groups were changed.</p>
+<h2 id="email-problems">Email problems</h2>
+<h3 id="notification-emails-do-not-arrive">Notification emails do not arrive</h3>
+<ol>
+<li>Look in the spam or junk folder.</li>
+<li>Ask your IT team to allow messages from <code>notify@nimbusdesk.example</code>.</li>
+<li>Check that notifications are turned on in Profile &gt; Notifications.</li>
+<li>Ask a colleague whether they receive messages. If nobody does, the problem is in the company's mail system.</li>
+</ol>
+<h3 id="customer-emails-do-not-become-tickets">Customer emails do not become tickets</h3>
+<p>Check that the forwarding rule in your mail system still points to the workspace's support address. Messages larger than 25 MB are refused by the mail gateway, and the sender receives an error. Messages from blocked senders are listed in Admin &gt; Blocked mail.</p>
+<h2 id="performance-problems">Performance problems</h2>
+<h3 id="pages-load-slowly">Pages load slowly</h3>
+<p>Clear the browser cache and reload the page. If the problem continues, turn off browser extensions one at a time to find the cause. Views that show more than 500 tickets are slower, so add a filter.</p>
+<h3 id="an-upload-stops-before-it-finishes">An upload stops before it finishes</h3>
+<p>Check that the file is smaller than the maximum upload size for your release. If the size is fine, try a wired connection or another browser. Some company networks scan large files and close the connection after a few minutes.</p>
+<h3 id="search-does-not-find-a-new-ticket">Search does not find a new ticket</h3>
+<p>New tickets appear in search after about 2 minutes. If an older ticket is missing, check whether it is in the trash or belongs to a group that you cannot see.</p>
+<h2 id="integration-problems">Integration problems</h2>
+<h3 id="a-webhook-is-marked-as-failed">A webhook is marked as failed</h3>
+<p>Open Settings &gt; Developer &gt; Webhooks and select the failed delivery to see the response. Correct the problem in the receiving system and select <strong>Send again</strong>. The most common causes are an expired certificate and a receiving system that answers too slowly.</p>
+<h3 id="the-api-returns-an-error">The API returns an error</h3>
+<p>Find the code in the Error Code Reference. Each code has a cause and a recommended action. If a script worked before and now fails with ND-401, check whether its API key has expired.</p>
+<h3 id="an-export-file-is-empty">An export file is empty</h3>
+<p>The export uses the filters of the current view. Remove the filters and start again. If the export email has arrived but the link does not open, the link has expired.</p>
+<h2 id="before-you-contact-support">Before you contact support</h2>
+<p>Collect the following details first. They often save a full day of questions.</p>
+<ul>
+<li>The workspace address and the time of the problem, including the time zone.</li>
+<li>The ND code and the request ID, if the page shows them.</li>
+<li>The browser and its release number.</li>
+<li>The steps that lead to the problem, and whether a colleague sees it too.</li>
+</ul>
+</main>
+<aside>Was this page helpful? <button>Yes</button> <button>No</button></aside>
+<footer>NimbusDesk is a fictional product. Privacy | Terms | Cookie settings</footer>
+</body>
+</html>

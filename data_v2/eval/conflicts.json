@@ -1,0 +1,649 @@
+{
+  "conflicts": [
+    {
+      "id": "C01",
+      "type": "version",
+      "topic": "Failed sign-ins before an account is locked",
+      "sides": [
+        {
+          "value": "5 attempts",
+          "doc": "account_access_guide_v1.pdf",
+          "section": "Sign-in security > Account lockout",
+          "page": 2,
+          "quote": "An account is locked after 5 consecutive failed sign-in attempts.",
+          "version": "1.0",
+          "date": "2025-01-15",
+          "environment": "unknown"
+        },
+        {
+          "value": "3 attempts",
+          "doc": "account_access_guide_v2.pdf",
+          "section": "Sign-in security > Account lockout",
+          "page": 2,
+          "quote": "An account is locked after 3 consecutive failed sign-in attempts.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "type": "date",
+      "topic": "Time to request a refund",
+      "sides": [
+        {
+          "value": "14 days",
+          "doc": "billing_policy_2026.pdf",
+          "section": "Refunds > Refund window",
+          "page": 2,
+          "quote": "Customers can request a full refund within 14 days of purchase.",
+          "version": "unknown",
+          "date": "2026-01-01",
+          "environment": "unknown"
+        },
+        {
+          "value": "30 days",
+          "doc": "billing_faq.html",
+          "section": "Refunds > Can I get my money back?",
+          "page": null,
+          "quote": "You can request a full refund within 30 days of purchase.",
+          "version": "unknown",
+          "date": "2025-06-10",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "type": "environment",
+      "topic": "API rate limit",
+      "sides": [
+        {
+          "value": "600 per minute in production",
+          "doc": "usage_limits.md",
+          "section": "API limits > API rate limit",
+          "page": null,
+          "quote": "The API accepts up to 600 requests per minute for each workspace.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "production"
+        },
+        {
+          "value": "100 per minute in staging",
+          "doc": "staging_guide.md",
+          "section": "Limits and resets > API rate limit",
+          "page": null,
+          "quote": "The API accepts up to 100 requests per minute for each workspace.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "staging"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "type": "direct_contradiction",
+      "topic": "Default idle session timeout",
+      "sides": [
+        {
+          "value": "30 minutes",
+          "doc": "configuration_manual_v2.pdf",
+          "section": "Security settings > Session timeout",
+          "page": 1,
+          "quote": "By default, a session ends after 30 minutes of inactivity.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "value": "60 minutes",
+          "doc": "troubleshooting_guide.html",
+          "section": "Sign-in problems > I keep getting signed out",
+          "page": null,
+          "quote": "Sessions end after 60 minutes of inactivity by default.",
+          "version": "2.0",
+          "date": "2026-03-15",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "type": "version",
+      "topic": "Maximum upload size",
+      "sides": [
+        {
+          "value": "50 MB",
+          "doc": "usage_limits.md",
+          "section": "Storage and files > File uploads",
+          "page": null,
+          "quote": "The maximum upload size is 50 MB per file.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "production"
+        },
+        {
+          "value": "50 MB",
+          "doc": "user_guide_v2.pdf",
+          "section": "Working with tickets > Attaching files",
+          "page": 2,
+          "quote": "Each file can be up to 50 MB.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "value": "100 MB",
+          "doc": "release_notes_v2.1.txt",
+          "section": "WHAT'S NEW",
+          "page": null,
+          "quote": "the maximum upload size is now 100 MB per file",
+          "version": "2.1",
+          "date": "2026-06-20",
+          "environment": "production"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "type": "three_way",
+      "topic": "How long audit log entries are kept",
+      "sides": [
+        {
+          "value": "365 days",
+          "doc": "configuration_manual_v2.pdf",
+          "section": "Audit and data > Audit log",
+          "page": 2,
+          "quote": "Audit log entries are kept for 365 days.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "value": "180 days",
+          "doc": "security_data_policy_2026.pdf",
+          "section": "Retention and deletion > Audit records",
+          "page": 2,
+          "quote": "Audit log entries are kept for 180 days and are then deleted automatically.",
+          "version": "unknown",
+          "date": "2026-05-01",
+          "environment": "unknown"
+        },
+        {
+          "value": "730 days on Enterprise",
+          "doc": "release_notes_v2.1.txt",
+          "section": "WHAT'S NEW",
+          "page": null,
+          "quote": "on the Enterprise plan, audit log entries are now kept for 730 days",
+          "version": "2.1",
+          "date": "2026-06-20",
+          "environment": "production"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "type": "yes_no",
+      "topic": "Whether MFA is mandatory for Members",
+      "sides": [
+        {
+          "value": "Optional",
+          "doc": "account_access_guide_v2.pdf",
+          "section": "Sign-in security > Multi-factor authentication",
+          "page": 2,
+          "quote": "mandatory for Owners and Admins and optional for Members",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "value": "Mandatory",
+          "doc": "security_data_policy_2026.pdf",
+          "section": "Access protection > Multi-factor authentication",
+          "page": 1,
+          "quote": "Multi-factor authentication is mandatory for every user, including Members.",
+          "version": "unknown",
+          "date": "2026-05-01",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "type": "undated_source",
+      "topic": "How long a password reset link is valid",
+      "sides": [
+        {
+          "value": "30 minutes",
+          "doc": "account_access_guide_v2.pdf",
+          "section": "Sign-in security > Resetting a password",
+          "page": 2,
+          "quote": "The reset link in the email is valid for 30 minutes.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "value": "60 minutes",
+          "doc": "password_mfa_faq.html",
+          "section": "Passwords > How long does the reset link work?",
+          "page": null,
+          "quote": "A password reset link is valid for 60 minutes and can be used once.",
+          "version": "unknown",
+          "date": "unknown",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "type": "version",
+      "topic": "Longest lifetime of a new API key",
+      "sides": [
+        {
+          "value": "12 months",
+          "doc": "configuration_manual_v2.pdf",
+          "section": "Integrations > API keys",
+          "page": 3,
+          "quote": "Every new key must have an expiry date of no more than 12 months.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "value": "90 days",
+          "doc": "api_developer_guide.md",
+          "section": "Getting started > Create an API key",
+          "page": null,
+          "quote": "New API keys can be valid for at most 90 days.",
+          "version": "2.1",
+          "date": "2026-06-20",
+          "environment": "unknown"
+        },
+        {
+          "value": "90 days",
+          "doc": "release_notes_v2.1.txt",
+          "section": "IMPORTANT CHANGES",
+          "page": null,
+          "quote": "New API keys can be valid for at most 90 days.",
+          "version": "2.1",
+          "date": "2026-06-20",
+          "environment": "production"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "type": "procedure",
+      "topic": "Where to create an API key",
+      "sides": [
+        {
+          "value": "Settings > Developer > API keys",
+          "doc": "configuration_manual_v2.pdf",
+          "section": "Integrations > API keys",
+          "page": 3,
+          "quote": "Create API keys in Settings > Developer > API keys.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "value": "Admin > Integrations > API keys",
+          "doc": "api_developer_guide.md",
+          "section": "Getting started > Create an API key",
+          "page": null,
+          "quote": "Create API keys in Admin > Integrations > API keys.",
+          "version": "2.1",
+          "date": "2026-06-20",
+          "environment": "unknown"
+        },
+        {
+          "value": "Moved to Admin > Integrations",
+          "doc": "release_notes_v2.1.txt",
+          "section": "IMPORTANT CHANGES",
+          "page": null,
+          "quote": "The API keys page has moved from Settings > Developer to Admin > Integrations.",
+          "version": "2.1",
+          "date": "2026-06-20",
+          "environment": "production"
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "type": "same_document",
+      "topic": "Attachments per ticket",
+      "sides": [
+        {
+          "value": "10",
+          "doc": "usage_limits.md",
+          "section": "Overview",
+          "page": null,
+          "quote": "| Attachments per ticket | 10 |",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "production"
+        },
+        {
+          "value": "20",
+          "doc": "usage_limits.md",
+          "section": "Storage and files > File uploads",
+          "page": null,
+          "quote": "A ticket can hold up to 20 attachments.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "production"
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "type": "version",
+      "topic": "Webhook delivery attempts",
+      "sides": [
+        {
+          "value": "5",
+          "doc": "configuration_manual_v2.pdf",
+          "section": "Integrations > Webhooks",
+          "page": 3,
+          "quote": "NimbusDesk tries a failed webhook delivery 5 times and then marks it as failed.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "value": "8",
+          "doc": "api_developer_guide.md",
+          "section": "Webhooks > Retries",
+          "page": null,
+          "quote": "NimbusDesk tries 8 times in total before the delivery is marked as failed.",
+          "version": "2.1",
+          "date": "2026-06-20",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "type": "yes_no",
+      "topic": "Whether Admins can download invoices",
+      "sides": [
+        {
+          "value": "No",
+          "doc": "account_access_guide_v2.pdf",
+          "section": "Roles and permissions > Billing access",
+          "page": 3,
+          "quote": "An Admin who needs an invoice must ask the Owner to download it.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "value": "Yes",
+          "doc": "billing_policy_2026.pdf",
+          "section": "Invoices and payment > Access to invoices",
+          "page": 2,
+          "quote": "Owners and Admins can view and download invoices in Settings > Billing > Invoices.",
+          "version": "unknown",
+          "date": "2026-01-01",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "type": "version",
+      "topic": "How often calendar sync runs",
+      "sides": [
+        {
+          "value": "Every 15 minutes",
+          "doc": "configuration_manual_v2.pdf",
+          "section": "Integrations > Calendar sync",
+          "page": 3,
+          "quote": "NimbusDesk checks for changes every 15 minutes.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "value": "Every 5 minutes",
+          "doc": "support_article_calendar_sync.html",
+          "section": "How the sync works > Timing",
+          "page": null,
+          "quote": "Calendar sync checks for changes every 5 minutes.",
+          "version": "2.1",
+          "date": "2026-07-02",
+          "environment": "unknown"
+        }
+      ]
+    }
+  ],
+  "look_alikes": [
+    {
+      "id": "N01",
+      "topic": "Password expiry by role",
+      "why_not": "Different roles: users 90 days, administrators 60 days",
+      "sides": [
+        {
+          "doc": "account_access_guide_v2.pdf",
+          "section": "Sign-in security > Password expiry",
+          "page": 2,
+          "quote": "User passwords expire every 90 days.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "doc": "account_access_guide_v2.pdf",
+          "section": "Sign-in security > Password expiry",
+          "page": 2,
+          "quote": "Administrator passwords expire every 60 days",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "topic": "Refund request and refund arrival",
+      "why_not": "Different steps: asking for a refund, receiving the money",
+      "sides": [
+        {
+          "doc": "billing_policy_2026.pdf",
+          "section": "Refunds > Refund window",
+          "page": 2,
+          "quote": "Customers can request a full refund within 14 days of purchase.",
+          "version": "unknown",
+          "date": "2026-01-01",
+          "environment": "unknown"
+        },
+        {
+          "doc": "billing_policy_2026.pdf",
+          "section": "Refunds > How refunds are paid",
+          "page": 2,
+          "quote": "The money arrives within 5 to 10 business days after approval.",
+          "version": "unknown",
+          "date": "2026-01-01",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "topic": "Logo size and upload size",
+      "why_not": "Different files: logo or profile picture, ticket attachment",
+      "sides": [
+        {
+          "doc": "configuration_manual_v2.pdf",
+          "section": "General settings > Workspace name and logo",
+          "page": 1,
+          "quote": "A logo or profile picture can be up to 5 MB",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "doc": "usage_limits.md",
+          "section": "Storage and files > File uploads",
+          "page": null,
+          "quote": "The maximum upload size is 50 MB per file.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "production"
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "topic": "Trash retention",
+      "why_not": "Same value in different units: 30 days equals 720 hours",
+      "sides": [
+        {
+          "doc": "configuration_manual_v2.pdf",
+          "section": "Audit and data > Deleted items",
+          "page": 3,
+          "quote": "Deleted tickets and files stay in the trash for 30 days.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "doc": "security_data_policy_2026.pdf",
+          "section": "Retention and deletion > Trash",
+          "page": 2,
+          "quote": "Deleted tickets and files remain recoverable from the trash for 720 hours.",
+          "version": "unknown",
+          "date": "2026-05-01",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "topic": "Idle timeout and maximum session length",
+      "why_not": "Different limits: inactivity, total length",
+      "sides": [
+        {
+          "doc": "configuration_manual_v2.pdf",
+          "section": "Security settings > Session timeout",
+          "page": 1,
+          "quote": "By default, a session ends after 30 minutes of inactivity.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        },
+        {
+          "doc": "configuration_manual_v2.pdf",
+          "section": "Security settings > Maximum session length",
+          "page": 1,
+          "quote": "A session never lasts longer than 12 hours",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "N06",
+      "topic": "Automatic unlock time",
+      "why_not": "Same value in both versions: 30 minutes",
+      "sides": [
+        {
+          "doc": "account_access_guide_v1.pdf",
+          "section": "Sign-in security > Account lockout",
+          "page": 2,
+          "quote": "It unlocks automatically after 30 minutes",
+          "version": "1.0",
+          "date": "2025-01-15",
+          "environment": "unknown"
+        },
+        {
+          "doc": "account_access_guide_v2.pdf",
+          "section": "Sign-in security > Account lockout",
+          "page": 2,
+          "quote": "It unlocks automatically after 30 minutes",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "N07",
+      "topic": "Late payment stages",
+      "why_not": "Different stages: read-only after 15 days, suspended after 45 days",
+      "sides": [
+        {
+          "doc": "billing_policy_2026.pdf",
+          "section": "Invoices and payment > Late payment",
+          "page": 2,
+          "quote": "more than 15 days overdue, the workspace becomes read-only",
+          "version": "unknown",
+          "date": "2026-01-01",
+          "environment": "unknown"
+        },
+        {
+          "doc": "billing_policy_2026.pdf",
+          "section": "Invoices and payment > Late payment",
+          "page": 2,
+          "quote": "more than 45 days overdue, the workspace is suspended",
+          "version": "unknown",
+          "date": "2026-01-01",
+          "environment": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "N08",
+      "topic": "Email size and upload size",
+      "why_not": "Different channels: incoming email, upload",
+      "sides": [
+        {
+          "doc": "troubleshooting_guide.html",
+          "section": "Email problems > Customer emails do not become tickets",
+          "page": null,
+          "quote": "Messages larger than 25 MB are refused by the mail gateway",
+          "version": "2.0",
+          "date": "2026-03-15",
+          "environment": "unknown"
+        },
+        {
+          "doc": "usage_limits.md",
+          "section": "Storage and files > File uploads",
+          "page": null,
+          "quote": "The maximum upload size is 50 MB per file.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "production"
+        }
+      ]
+    },
+    {
+      "id": "N09",
+      "topic": "Automation rules by plan",
+      "why_not": "Different plans: Team 50, Enterprise 500",
+      "sides": [
+        {
+          "doc": "usage_limits.md",
+          "section": "Automation limits > Automation rules",
+          "page": null,
+          "quote": "A Team workspace can have up to 50 active automation rules.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "production"
+        },
+        {
+          "doc": "usage_limits.md",
+          "section": "Automation limits > Automation rules",
+          "page": null,
+          "quote": "An Enterprise workspace can have up to 500.",
+          "version": "2.0",
+          "date": "2026-03-01",
+          "environment": "production"
+        }
+      ]
+    }
+  ]
+}
