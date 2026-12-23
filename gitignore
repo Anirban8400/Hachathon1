@@ -1,8 +1,0 @@
-.env
-.env.local
-
-# Python
-venv/
-.venv/
-__pycache__/
-*.pyc

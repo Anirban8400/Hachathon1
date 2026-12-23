@@ -1,3 +1,7 @@
+# Secrets
+.env
+.env.local
+
 # Python-generated files
 __pycache__/
 *.py[oc]
@@ -7,4 +11,5 @@ wheels/
 *.egg-info
 
 # Virtual environments
-.venv
+.venv/
+venv/
