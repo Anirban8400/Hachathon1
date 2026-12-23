@@ -64,3 +64,8 @@ class Chunk:
     parent_chunk_id: str | None = None  # the text under the heading above this one
     prev_chunk_id: str | None = None    # neighbours in the same document
     next_chunk_id: str | None = None
+
+    @classmethod
+    def from_dict(cls, data):
+        """Build a chunk from saved data."""
+        return cls(**{**data, "blocks": [Block(**block) for block in data["blocks"]]})

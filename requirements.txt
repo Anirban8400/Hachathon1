@@ -3,5 +3,11 @@ pymupdf==2.3
 beautifulsoup4==4.15.0
 markdown-it-py==4.4.0
 
+# Search index
+pinecone==11.1.0
+huggingface-hub==2.8.0
+numpy==2.5.5
+python-dotenv==1.2.4
+
 # Running the tests
 pytest==9.2.0

@@ -51,13 +51,8 @@ class DocumentStore:
         self.chunks_path.write_text("".join(lines), encoding="utf-8")
 
     def load_chunks(self):
-        chunks = []
         with open(self.chunks_path, encoding="utf-8") as file:
-            for line in file:
-                data = json.loads(line)
-                blocks = [Block(**block) for block in data.pop("blocks")]
-                chunks.append(Chunk(**data, blocks=blocks))
-        return chunks
+            return [Chunk.from_dict(json.loads(line)) for line in file]
 
 
 def write_json(path, data):
