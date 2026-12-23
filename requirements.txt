@@ -9,5 +9,8 @@ huggingface-hub==2.8.0
 numpy==2.5.5
 python-dotenv==1.2.4
 
+# Writing the answers
+openai==3.76.1
+
 # Running the tests
 pytest==9.2.0
