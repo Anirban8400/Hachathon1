@@ -27,3 +27,10 @@ def find_metadata(sections):
         match = re.search(pattern, text, re.IGNORECASE)
         result[name] = match.group(1).lower() if match else UNKNOWN
     return result
+
+
+def is_only_metadata(text):
+    """True if nothing is left after removing the version, date and environment."""
+    for pattern in PATTERNS.values():
+        text = re.sub(pattern, "", text, flags=re.IGNORECASE)
+    return not re.search(r"\w", text)

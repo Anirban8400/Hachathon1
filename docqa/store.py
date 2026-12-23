@@ -3,18 +3,20 @@
 storage/
     manifest.json              which files were processed, and any errors
     parsed/<file name>.json    one file per document
+    chunks.jsonl               all chunks, one per line
 """
 import json
 from dataclasses import asdict
 from pathlib import Path
 
-from .models import Block, Document, Section
+from .models import Block, Chunk, Document, Section
 
 
 class DocumentStore:
     def __init__(self, folder="storage"):
         self.parsed_folder = Path(folder) / "parsed"
         self.manifest_path = Path(folder) / "manifest.json"
+        self.chunks_path = Path(folder) / "chunks.jsonl"
         self.parsed_folder.mkdir(parents=True, exist_ok=True)
 
     def path_of(self, file_name):
@@ -43,6 +45,19 @@ class DocumentStore:
 
     def write_manifest(self, manifest):
         write_json(self.manifest_path, manifest)
+
+    def save_chunks(self, chunks):
+        lines = [json.dumps(asdict(chunk), ensure_ascii=False) + "\n" for chunk in chunks]
+        self.chunks_path.write_text("".join(lines), encoding="utf-8")
+
+    def load_chunks(self):
+        chunks = []
+        with open(self.chunks_path, encoding="utf-8") as file:
+            for line in file:
+                data = json.loads(line)
+                blocks = [Block(**block) for block in data.pop("blocks")]
+                chunks.append(Chunk(**data, blocks=blocks))
+        return chunks
 
 
 def write_json(path, data):
