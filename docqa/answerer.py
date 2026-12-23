@@ -7,7 +7,8 @@ import json
 import re
 from dataclasses import dataclass, field
 
-from openai import BadRequestError, OpenAI
+from jiter import from_json
+from openai import APIError, OpenAI
 
 from . import config, prompt
 from .retriever import Retriever
@@ -22,6 +23,7 @@ class Citation:
     page: int | None  # PDF only
     link: str         # "user_guide_v2.pdf#page=3"
     quote: str
+    passage: str      # the whole text around the quote
 
 
 @dataclass
@@ -44,24 +46,36 @@ class Answerer:
         self.client = client or OpenAI(base_url=config.LLM_URL, api_key=config.get_key(config.LLM_KEY), timeout=60)
 
     def answer(self, question):
+        """Return the finished answer."""
+        *_, answer = self.stream(question)
+        return answer
+
+    def stream(self, question):
+        """Give the answer while it is written: first drafts that grow, and at the end the checked answer.
+
+        Drafts have no citations yet, because a quote can only be checked when it is complete.
+        """
         chunks = self.retriever.find(question)
-        return check_answer(self.ask_model(question, chunks), chunks)
+        for tries_left in (2, 1, 0):
+            try:
+                text = ""
+                for piece in self.ask_model(question, chunks):
+                    text += piece
+                    yield make_draft(text)
+                yield check_answer(json.loads(text), chunks)
+                return
+            except (APIError, ValueError):
+                # Now and then the model fills in the form wrongly. Asking again helps.
+                if tries_left == 0:
+                    raise
 
-    def ask_model(self, question, chunks, tries=3):
-        """Return the filled in ANSWER_FORM as a dictionary."""
-        try:
-            return self.send(question, chunks)
-        except (BadRequestError, json.JSONDecodeError):
-            # Now and then the model fills in the form wrongly. Asking again helps.
-            if tries == 1:
-                raise
-            return self.ask_model(question, chunks, tries - 1)
-
-    def send(self, question, chunks):
+    def ask_model(self, question, chunks):
+        """Give the reply of the model piece by piece. Together, the pieces are a filled in ANSWER_FORM."""
         response = self.client.chat.completions.create(
             model=config.LLM_MODEL,
             temperature=0,  # as little variation as possible
             reasoning_effort=config.LLM_EFFORT,
+            stream=True,
             messages=[
                 {"role": "system", "content": prompt.INSTRUCTIONS},
                 {"role": "user", "content": prompt.make_question(question, chunks)},
@@ -69,9 +83,17 @@ class Answerer:
             response_format={"type": "json_schema", "json_schema": {
                 "name": "answer", "strict": True, "schema": prompt.ANSWER_FORM}},
         )
-        content = response.choices[0].message.content
-        # Some models write special hyphens and spaces. They break codes when you copy them.
-        return json.loads(content.replace("\u2011", "-").replace("\u202f", " "))
+        for event in response:
+            if event.choices and event.choices[0].delta.content:
+                # Some models write special hyphens and spaces. They break codes when you copy them.
+                yield event.choices[0].delta.content.replace("\u2011", "-").replace("\u202f", " ")
+
+
+def make_draft(text):
+    """Turn a reply that is not finished yet into an Answer without citations."""
+    data = from_json(text.encode(), partial_mode="trailing-strings") if text.strip() else {}
+    claims = [Claim(claim["text"], []) for claim in data.get("claims", []) if claim.get("text")]
+    return Answer(data.get("status", ""), data.get("message", ""), data.get("confidence", ""), claims)
 
 
 def check_answer(data, chunks):
@@ -115,4 +137,4 @@ def make_citation(chunk, quote):
 
     place = f"page={page}" if page else chunk.anchor
     link = f"{chunk.file_name}#{place}" if place else chunk.file_name
-    return Citation(chunk.file_name, chunk.title, chunk.version, chunk.section, page, link, quote)
+    return Citation(chunk.file_name, chunk.title, chunk.version, chunk.section, page, link, quote, chunk.text)

@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 
 load_dotenv()  # reads the API keys from the .env file
 
+DOCUMENTS_FOLDER = "data_v2/raw"
+
 # Pinecone stores the chunks. A namespace is a separate part of the index:
 # use another one for experiments, so they do not mix with the real data.
 INDEX_NAME = "docqa"

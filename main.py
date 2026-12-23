@@ -6,6 +6,7 @@
 """
 import argparse
 
+from docqa import config
 from docqa.chunker import chunk_document
 from docqa.indexer import SearchIndex
 from docqa.ingest import ingest_folder
@@ -14,7 +15,7 @@ from docqa.store import DocumentStore
 
 def main():
     options = argparse.ArgumentParser(description="Parse, chunk and index the documents")
-    options.add_argument("--folder", default="data_v2/raw")
+    options.add_argument("--folder", default=config.DOCUMENTS_FOLDER)
     options.add_argument("--force", action="store_true", help="also parse files that did not change")
     args = options.parse_args()
 

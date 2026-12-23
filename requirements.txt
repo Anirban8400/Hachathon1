@@ -11,6 +11,10 @@ python-dotenv==1.2.4
 
 # Writing the answers
 openai==3.76.1
+jiter==0.21.0
+
+# Web page
+streamlit==1.69.0
 
 # Running the tests
 pytest==9.2.0

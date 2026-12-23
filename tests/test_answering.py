@@ -120,8 +120,9 @@ def fake_answerer(*contents):
 
     def create(**request):
         requests.append(request)
-        message = SimpleNamespace(content=contents.pop(0))
-        return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+        content = contents.pop(0)
+        pieces = [content[i:i + 7] for i in range(0, len(content), 7)]
+        return [SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content=piece))]) for piece in pieces]
 
     client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
     return Answerer(SimpleNamespace(find=lambda question: PASSAGES), client), requests
@@ -133,6 +134,16 @@ def test_model_gets_all_passages_and_the_question():
     text = requests[0]["messages"][1]["content"]
     assert "[Passage 1]" in text and "[Passage 2]" in text and text.endswith("Question: How big?")
     assert (answer.status, answer.message) == ("not_found", "Nothing about this.")
+
+
+def test_answer_grows_and_is_checked_at_the_end():
+    answerer, _ = fake_answerer(json.dumps(reply("answered", (1, "25 MB per file"), (1, "99 MB"))))
+    *drafts, final = answerer.stream("How big?")
+    texts = ["".join(claim.text for claim in draft.claims) for draft in drafts]
+    assert texts[0] == "" and texts[-1] == "claimclaim"
+    assert texts == sorted(texts, key=len)  # the text only grows
+    assert not any(claim.citations for draft in drafts for claim in draft.claims)
+    assert len(final.claims) == 1 and final.claims[0].citations  # the invented quote is gone
 
 
 def test_broken_reply_is_asked_again():
