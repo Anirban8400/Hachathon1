@@ -13,3 +13,6 @@ wheels/
 # Virtual environments
 .venv/
 venv/
+
+# Parsed documents (created by main.py)
+storage/

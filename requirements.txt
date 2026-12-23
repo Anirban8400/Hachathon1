@@ -1,0 +1,7 @@
+# Reading documents
+pymupdf==2.3
+beautifulsoup4==4.15.0
+markdown-it-py==4.4.0
+
+# Running the tests
+pytest==9.2.0
